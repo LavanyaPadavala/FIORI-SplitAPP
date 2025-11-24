@@ -1,0 +1,110 @@
+<mvc:View
+    controllerName="antericinfo.splitapp.splitapp.controller.SplitApp"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core">
+
+    <SplitApp
+        id="SplitAppDemo"
+        initialMaster="masterPage"
+        initialDetail="detailPage">
+        <masterPages>
+            <Page id="masterPage" title="Orders">
+            <ObjectHeader
+    id="totalOrdersHeader"
+    title="Total Orders"
+    number="0"
+    numberUnit="orders"
+    class="sapUiTinyMargin" />
+
+         <SearchField
+            id="searchCategory"
+            placeholder="Search by Category"
+            liveChange=".onSearchCategory" />
+              
+
+                <List id="orderList"
+                      mode="SingleSelectMaster"
+                      includeItemInSelection="true"
+                      items="{OrdersModel>/Orders}"
+                      itemPress="onSelect">
+
+                    <ObjectListItem
+                        title="{OrdersModel>OrderID}"
+                        number="{OrdersModel>Category}"
+                        type="Active"
+                        >
+                        <attributes>
+                            <ObjectAttribute
+                                text="{OrdersModel>Price}"
+                                class="categoryHighlight"/>
+                        </attributes>
+
+                        <firstStatus>
+                                <ObjectStatus id="_IDGenObjectStatus" text="{OrdersModel>Status}" state="{= ${Status} === 'In time' ? 'Success' : ${Status} === 'Urgent' ? 'Error' : 'Warning'}"/>
+                            </firstStatus>
+
+                    </ObjectListItem>
+
+                </List>
+
+            </Page>
+        </masterPages>
+
+        <detailPages>
+            <Page id="detailPage" title="Order Details">
+
+                <VBox class="sapUiSmallMargin"
+                      binding="{OrdersModel>}">
+                      <ObjectHeader
+    id="categoryHeader"
+    title="{OrdersModel>Category}"
+    class="sapUiSmallMarginBottom" />
+
+
+                    <ObjectHeader
+                        title="{OrdersModel>OrderID}"
+                        intro="{OrdersModel>CustomerName}"
+                        number="{OrdersModel>Price}" />
+
+                    <ObjectAttribute title="Ordered Date" text="{OrdersModel>OrderedDate}" />
+                    <ObjectAttribute title="Shipped Date" text="{OrdersModel>ShippedDate}" />
+
+                    <ObjectHeader title="Shipping Address" />
+
+                    <ObjectAttribute title="Name" text="{OrdersModel>ShippingAddress/Name}" />
+                    <ObjectAttribute title="Street" text="{OrdersModel>ShippingAddress/Street}" />
+                    <ObjectAttribute title="City" text="{OrdersModel>ShippingAddress/City}" />
+                    <ObjectAttribute title="Country" text="{OrdersModel>ShippingAddress/Country}" />
+
+                    <Table items="{OrdersModel>LineItems}">
+                        <columns>
+                            <Column><Text text="Product" /></Column>
+                            <Column><Text text="Product ID" /></Column>
+                            <Column><Text text="Unit Price" /></Column>
+                            <Column><Text text="Qty" /></Column>
+                            <Column><Text text="Total" /></Column>
+                        </columns>
+
+                        <items>
+                            <ColumnListItem>
+                                <cells>
+                                    <Text text="{OrdersModel>Product}" />
+                                    <Text text="{OrdersModel>ProductID}" />
+                                    <Text text="{OrdersModel>UnitPrice}" />
+                                    <Text text="{OrdersModel>Quantity}" />
+                                    <Text text="{OrdersModel>Total}" />
+                                </cells>
+                            </ColumnListItem>
+                        </items>
+                    </Table>
+
+                </VBox>
+
+            </Page>
+        </detailPages>
+
+    </SplitApp>
+
+</mvc:View>
+
